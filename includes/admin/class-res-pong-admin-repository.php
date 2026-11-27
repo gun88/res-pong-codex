@@ -52,6 +52,7 @@ class Res_Pong_Admin_Repository {
             category VARCHAR(255),
             name VARCHAR(255) NOT NULL,
             note TEXT,
+            html_content LONGTEXT,
             start_datetime VARCHAR(25) NOT NULL,
             end_datetime VARCHAR(25) NOT NULL,
             max_players INT,
@@ -82,6 +83,14 @@ class Res_Pong_Admin_Repository {
         ";
 
         dbDelta($sql);
+    }
+
+    public function ensure_event_html_column() {
+        $column = $this->wpdb->get_var("SHOW COLUMNS FROM {$this->table_event} LIKE 'html_content'");
+        if ($column) {
+            return true;
+        }
+        return $this->wpdb->query("ALTER TABLE {$this->table_event} ADD COLUMN html_content LONGTEXT AFTER note") !== false;
     }
 
     public function drop_tables() {

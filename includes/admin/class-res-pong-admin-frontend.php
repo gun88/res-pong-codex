@@ -351,6 +351,7 @@ class Res_Pong_Admin_Frontend {
         wp_editor('', 'rp-event-note', $this->editor_settings);
         $note_editor = ob_get_clean();
         echo '<tr><th><label for="note">Nota</label></th><td><div style="max-width:600px;">' . $note_editor . '</div></td></tr>';
+        echo '<tr><th><label for="html_content">HTML</label></th><td><textarea name="html_content" id="html_content" rows="12" class="large-text code" style="max-width:600px;font-family:monospace;"></textarea><p class="description">Contenuto mostrato sotto la nota. Inserisci il JavaScript in un tag &lt;script&gt;.</p></td></tr>';
         echo '<tr><th><label for="start_datetime">Inizio</label></th><td><input name="start_datetime" id="start_datetime" type="datetime-local" step="1"' . ( $editing ? '' : ' value="' . esc_attr($default_start) . '"' ) . '></td></tr>';
         echo '<tr><th><label for="end_datetime">Fine</label></th><td><input name="end_datetime" id="end_datetime" type="datetime-local" step="1"' . ( $editing ? '' : ' value="' . esc_attr($default_end) . '"' ) . '></td></tr>';
         echo '<tr><th><label for="max_players">Giocatori max</label></th><td><input name="max_players" id="max_players" type="number"></td></tr>';

@@ -30,6 +30,7 @@ class Res_Pong {
         $this->admin_service = new Res_Pong_Admin_Service($this->admin_repository, $this->configuration);
         $this->admin_controller = new Res_Pong_Admin_Controller($this->admin_service);
         $this->admin_controller->init();
+        add_action('init', [$this, 'maybe_upgrade_schema']);
         if (is_admin()) {
             $this->admin_frontend = new Res_Pong_Admin_Frontend($this->configuration);
             $this->admin_frontend->init();
@@ -43,7 +44,19 @@ class Res_Pong {
 
     public function activate() {
         $this->admin_repository->create_tables();
+        if ($this->admin_repository->ensure_event_html_column()) {
+            update_option('res_pong_schema_version', 2);
+        }
         $this->copy_app_folder();
+    }
+
+    public function maybe_upgrade_schema() {
+        if ((int) get_option('res_pong_schema_version', 0) >= 2) {
+            return;
+        }
+        if ($this->admin_repository->ensure_event_html_column()) {
+            update_option('res_pong_schema_version', 2);
+        }
     }
 
     public function deactivate() {

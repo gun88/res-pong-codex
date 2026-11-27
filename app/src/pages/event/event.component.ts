@@ -18,6 +18,7 @@ import {ConfirmationService} from 'primeng/api';
 import {ToggleSwitch} from 'primeng/toggleswitch';
 import {Popover} from 'primeng/popover';
 import {SafeHtmlPipe} from 'primeng/menu';
+import {EventHtmlDirective} from './event-html.directive';
 
 @Component({
   selector: 'res-pong-user-event',
@@ -39,7 +40,8 @@ import {SafeHtmlPipe} from 'primeng/menu';
     ConfirmDialog,
     ToggleSwitch,
     Popover,
-    SafeHtmlPipe
+    SafeHtmlPipe,
+    EventHtmlDirective
   ],
   standalone: true,
   providers: [ConfirmationService],
